@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """General-purpose profitability calculator / Calculateur généraliste de rentabilité économique.
 
 Standard library only. Reads a JSON project description (contract: schema.json),

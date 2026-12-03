@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Interactive simulator page / Page de simulation interactive.
 
     python roi.py project.json --html-interactive simulateur.html --lang fr

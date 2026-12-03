@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """HTML report for roi.py results / Rapport HTML des résultats de roi.py.
 
 Standard library only, no external asset: the page works offline and can be

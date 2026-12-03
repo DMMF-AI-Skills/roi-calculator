@@ -24,9 +24,9 @@
 | Rapport HTML autonome, intégrable dans un site | Self-contained HTML report, embeddable in a website |
 | Page interactive : champs et curseurs, recalcul immédiat | Interactive page: fields and sliders, instant recalculation |
 
-Les calculs sont faits par un script Python sans dépendance (`roi-calculator/scripts/roi.py`), pas « de tête » par le modèle. Les formules sont des méthodes financières standard, documentées dans `roi-calculator/references/methods.md`.
+Les calculs sont faits par un script Python sans dépendance (`skills/roi-calculator/scripts/roi.py`), pas « de tête » par le modèle. Les formules sont des méthodes financières standard, documentées dans `skills/roi-calculator/references/methods.md`.
 
-Calculations are done by a dependency-free Python script, not by the model's mental arithmetic. Formulas are standard finance methods, documented in `roi-calculator/references/methods.md`.
+Calculations are done by a dependency-free Python script, not by the model's mental arithmetic. Formulas are standard finance methods, documented in `skills/roi-calculator/references/methods.md`.
 
 ## Trois niveaux de fiabilité / Three reliability levels
 
@@ -42,14 +42,27 @@ Le moteur ne dépend pas de Claude : `roi.py` s'utilise seul en ligne de command
 
 ## Installation
 
-**Claude (claude.ai / app)** — téléchargez le dossier `roi-calculator` en `.zip` (ou le fichier `.skill` des releases) et ajoutez-le dans les réglages des skills. / Download the `roi-calculator` folder as a `.zip` (or the `.skill` file from releases) and add it in the skills settings.
+**Claude (claude.ai / app)** — téléchargez le fichier `roi-calculator.skill` dans les [releases](https://github.com/DMMF-AI-Skills/roi-calculator/releases) et ajoutez-le dans Plug-ins > Skills (Customize > Skills). / Download `roi-calculator.skill` from the [releases](https://github.com/DMMF-AI-Skills/roi-calculator/releases) and add it under Plug-ins > Skills (Customize > Skills).
 
 **Claude Code**
 
 ```bash
-git clone https://github.com/DMMF-AI-Skills/roi-calculator.git
-cp -r roi-calculator/roi-calculator ~/.claude/skills/
+/plugin marketplace add DMMF-AI-Skills/roi-calculator
+/plugin install roi-calculator@dmmf-ai-skills
 ```
+
+Ou en copiant le dossier du skill / or by copying the skill folder:
+
+```bash
+git clone https://github.com/DMMF-AI-Skills/roi-calculator.git
+cp -r roi-calculator/skills/roi-calculator ~/.claude/skills/
+```
+
+## Ce que le plugin exécute / What the plugin runs
+
+**FR** — Le plugin contient un seul skill, sans hook, sans serveur MCP, sans commande ni agent. Quand vous posez une question de rentabilité, Claude lance en local le script Python `skills/roi-calculator/scripts/roi.py` (bibliothèque standard uniquement, aucune installation de paquet, aucun accès réseau, aucune lecture de variable d'environnement ni d'identifiant). Il écrit dans le dossier de travail les résultats et, si demandé, un fichier HTML autonome. Ce fichier HTML contient par défaut une ligne de crédit avec un lien vers ce dépôt (désactivable avec `--no-signature`) et n'envoie aucune donnée.
+
+**EN** — The plugin contains a single skill, with no hook, MCP server, command or agent. When you ask a profitability question, Claude runs the Python script `skills/roi-calculator/scripts/roi.py` locally (standard library only, no package install, no network access, no reading of environment variables or credentials). It writes results and, on request, a self-contained HTML file in the working folder. By default that HTML file carries a credit line linking to this repository (disable with `--no-signature`) and sends no data.
 
 ## Utilisation / Usage
 
@@ -62,30 +75,30 @@ Demandez simplement / Just ask:
 En ligne de commande / From the command line:
 
 ```bash
-python roi-calculator/scripts/roi.py roi-calculator/examples/projet_simple.json --markdown --lang fr
-python roi-calculator/scripts/roi.py roi-calculator/examples/projet_complet.json --markdown --lang en
+python skills/roi-calculator/scripts/roi.py skills/roi-calculator/examples/projet_simple.json --markdown --lang fr
+python skills/roi-calculator/scripts/roi.py skills/roi-calculator/examples/projet_complet.json --markdown --lang en
 ```
 
 ## Rapport HTML / HTML report
 
 ```bash
-python roi-calculator/scripts/roi.py roi-calculator/examples/projet_complet.json --html rapport.html --lang fr
-python roi-calculator/scripts/roi.py projet.json --html bloc.html --html-fragment
+python skills/roi-calculator/scripts/roi.py skills/roi-calculator/examples/projet_complet.json --html rapport.html --lang fr
+python skills/roi-calculator/scripts/roi.py projet.json --html bloc.html --html-fragment
 ```
 
-**FR** — `--html` écrit une page complète, sans dépendance ni appel réseau : cartes d'indicateurs, graphique animé de la trésorerie cumulée, seuils, scénarios, sensibilité, points d'attention, hypothèses. Avec `--html-fragment`, la sortie est un seul bloc `<section class="roi-report">` aux styles isolés, à coller dans une page existante. Si le site hôte supprime les balises `<script>`, seule l'infobulle du graphique disparaît. Un exemple est fourni : `roi-calculator/examples/rapport_exemple.html`.
+**FR** — `--html` écrit une page complète, sans dépendance ni appel réseau : cartes d'indicateurs, graphique animé de la trésorerie cumulée, seuils, scénarios, sensibilité, points d'attention, hypothèses. Avec `--html-fragment`, la sortie est un seul bloc `<section class="roi-report">` aux styles isolés, à coller dans une page existante. Si le site hôte supprime les balises `<script>`, seule l'infobulle du graphique disparaît. Un exemple est fourni : `skills/roi-calculator/examples/rapport_exemple.html`.
 
-**EN** — `--html` writes a complete page with no dependency and no network call: indicator cards, animated cumulative cash-flow chart, thresholds, scenarios, sensitivity, warnings, assumptions. With `--html-fragment` the output is a single `<section class="roi-report">` block with scoped styles, to paste into an existing page. If the host site strips `<script>` tags, only the chart tooltip is lost. A sample is included: `roi-calculator/examples/rapport_exemple.html`.
+**EN** — `--html` writes a complete page with no dependency and no network call: indicator cards, animated cumulative cash-flow chart, thresholds, scenarios, sensitivity, warnings, assumptions. With `--html-fragment` the output is a single `<section class="roi-report">` block with scoped styles, to paste into an existing page. If the host site strips `<script>` tags, only the chart tooltip is lost. A sample is included: `skills/roi-calculator/examples/rapport_exemple.html`.
 
 ## Catalogue et page interactive / Catalog and interactive page
 
 ```bash
-python roi-calculator/scripts/roi.py roi-calculator/examples/projet_catalogue.json --html-interactive simulateur.html --lang fr
+python skills/roi-calculator/scripts/roi.py skills/roi-calculator/examples/projet_catalogue.json --html-interactive simulateur.html --lang fr
 ```
 
-**FR** — Le bloc `catalog` du fichier d'entrée décrit le projet ligne par ligne : `investment` (nom, prix unitaire, quantité) et `sales` (nom, prix unitaire, coût unitaire, quantité par an). `--html-interactive` écrit une page où ces lignes se règlent avec des champs et des curseurs ; les résultats se recalculent dans le navigateur. Le calcul embarqué est une version réduite du moteur (sans emprunt, éléments exceptionnels, scénarios ni sensibilité), comparée à `roi.py` par les tests. Le bouton d'export fournit le JSON à repasser dans `roi.py` pour le rapport complet. Exemple : `roi-calculator/examples/simulateur_exemple.html`.
+**FR** — Le bloc `catalog` du fichier d'entrée décrit le projet ligne par ligne : `investment` (nom, prix unitaire, quantité) et `sales` (nom, prix unitaire, coût unitaire, quantité par an). `--html-interactive` écrit une page où ces lignes se règlent avec des champs et des curseurs ; les résultats se recalculent dans le navigateur. Le calcul embarqué est une version réduite du moteur (sans emprunt, éléments exceptionnels, scénarios ni sensibilité), comparée à `roi.py` par les tests. Le bouton d'export fournit le JSON à repasser dans `roi.py` pour le rapport complet. Exemple : `skills/roi-calculator/examples/simulateur_exemple.html`.
 
-**EN** — The `catalog` block of the input file describes the project line by line: `investment` (name, unit price, quantity) and `sales` (name, unit price, unit cost, quantity per year). `--html-interactive` writes a page where these lines are set with fields and sliders; results are recalculated in the browser. The embedded calculation is a reduced version of the engine (no loan, one-off items, scenarios or sensitivity), compared with `roi.py` by the tests. The export button gives the JSON to run through `roi.py` for the full report. Sample: `roi-calculator/examples/simulateur_exemple.html`.
+**EN** — The `catalog` block of the input file describes the project line by line: `investment` (name, unit price, quantity) and `sales` (name, unit price, unit cost, quantity per year). `--html-interactive` writes a page where these lines are set with fields and sliders; results are recalculated in the browser. The embedded calculation is a reduced version of the engine (no loan, one-off items, scenarios or sensitivity), compared with `roi.py` by the tests. The export button gives the JSON to run through `roi.py` for the full report. Sample: `skills/roi-calculator/examples/simulateur_exemple.html`.
 
 **Signature / Credit line** — Les rapports et simulateurs HTML se terminent par une ligne discrète « Généré avec DMMF ROI Calculator » (masquée à l'impression). Pour la retirer : `--no-signature`. / HTML reports and simulators end with a discreet "Generated with DMMF ROI Calculator" line (hidden when printed). Remove it with `--no-signature`.
 

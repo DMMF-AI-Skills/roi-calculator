@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/DMMF-AI-Skills/roi-calculator/roi-calculator/schema.json",
+  "$id": "https://github.com/DMMF-AI-Skills/roi-calculator/skills/roi-calculator/schema.json",
   "title": "roi-calculator input",
   "description": "Input contract of scripts/roi.py, schema version 1.1. The script enforces these rules itself (plus the cross-field rules listed in each description) without needing a JSON Schema library. initial_investment is required unless catalog.investment is given.",
   "type": "object",

@@ -1,6 +1,6 @@
 ---
 name: roi-calculator
-description: General-purpose economic profitability calculator (calculateur généraliste de rentabilité économique) for investments and projects - computes NPV/VAN, IRR/TRI, ROI, payback period (délai de retour), profitability index, loan impact, scenarios and sensitivity from a few inputs. Use this skill whenever someone asks whether a purchase, project, equipment, renovation, rental property, solar installation, business launch or any other investment is worth it, "is it profitable", "est-ce rentable", "en combien de temps c'est amorti", "calcule le ROI / la VAN / le TRI", wants to compare two options financially, or gives an upfront cost with yearly gains or savings - even if they never say "ROI". Works in French and English.
+description: Economic profitability calculator (calculateur de rentabilité) - NPV/VAN, IRR/TRI, ROI, payback/délai de retour, loan impact, scenarios, sensitivity, HTML report. ALWAYS use this skill, before answering from your own reasoning, for any question of the form "is it worth it / est-ce rentable / vaut-il le coup / ça se rembourse en combien de temps / amortissement", or whenever a message gives an upfront cost (machine, équipement, travaux, immobilier locatif, panneaux solaires, lancement d'activité, formation) with yearly gains, savings or costs over a number of years, or asks to compare two investments. Never compute VAN, TRI, ROI or payback by hand or with an ad-hoc script: run this skill's engine. Works in French and English.
 ---
 
 # ROI Calculator / Calculateur de rentabilité

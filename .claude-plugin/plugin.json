@@ -1,0 +1,14 @@
+{
+  "name": "roi-calculator",
+  "displayName": "DMMF ROI Calculator",
+  "description": "Economic profitability calculator: NPV, IRR, ROI, payback, loan impact, scenarios and sensitivity from a tested Python engine, with an HTML report and an interactive simulator. FR / EN.",
+  "version": "1.2.0",
+  "author": {
+    "name": "DMMF",
+    "url": "https://github.com/DMMF-AI-Skills"
+  },
+  "homepage": "https://github.com/DMMF-AI-Skills/roi-calculator",
+  "repository": "https://github.com/DMMF-AI-Skills/roi-calculator",
+  "license": "MIT",
+  "keywords": ["roi", "npv", "irr", "payback", "profitability", "investment", "finance", "calculator"]
+}

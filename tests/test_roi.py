@@ -8,7 +8,7 @@ import sys
 import unittest
 from contextlib import redirect_stderr, redirect_stdout
 
-ROOT = os.path.join(os.path.dirname(__file__), "..", "roi-calculator")
+ROOT = os.path.join(os.path.dirname(__file__), "..", "skills", "roi-calculator")
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import roi  # noqa: E402
 

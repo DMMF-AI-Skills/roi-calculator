@@ -1,0 +1,44 @@
+{
+  "name": "Installation avec emprunt",
+  "currency": "EUR",
+  "initial_investment": 250000,
+  "subsidy": 20000,
+  "horizon_years": 20,
+  "discount_rate": 0.06,
+  "equity_discount_rate": 0.1,
+  "annual_revenue": 38000,
+  "revenue_growth": -0.005,
+  "annual_costs": 6000,
+  "cost_growth": 0.02,
+  "residual_value": 15000,
+  "one_off": [
+    {
+      "year": 10,
+      "amount": -18000,
+      "label": "Remplacement d'équipement"
+    }
+  ],
+  "financing": {
+    "loan_amount": 150000,
+    "rate": 0.045,
+    "years": 12
+  },
+  "scenarios": {
+    "pessimiste": {
+      "annual_revenue": 32000,
+      "cost_growth": 0.03
+    },
+    "optimiste": {
+      "annual_revenue": 42000
+    }
+  },
+  "sensitivity": {
+    "variables": [
+      "annual_revenue",
+      "initial_investment",
+      "annual_costs",
+      "discount_rate"
+    ],
+    "delta": 0.1
+  }
+}

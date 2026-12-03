@@ -1,0 +1,12 @@
+{
+  "name": "Achat d'une machine",
+  "currency": "EUR",
+  "initial_investment": 100000,
+  "horizon_years": 10,
+  "discount_rate": 0.05,
+  "annual_revenue": 22000,
+  "revenue_growth": 0.01,
+  "annual_costs": 4000,
+  "cost_growth": 0.02,
+  "residual_value": 10000
+}

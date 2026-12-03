@@ -1,0 +1,65 @@
+{
+  "name": "Boutique en ligne",
+  "currency": "EUR",
+  "horizon_years": 5,
+  "discount_rate": 0.08,
+  "annual_costs": 32000,
+  "revenue_growth": 0.05,
+  "cost_growth": 0.02,
+  "residual_value": 3000,
+  "catalog": {
+    "investment": [
+      {
+        "name": "Création du site",
+        "unit_price": 12000,
+        "quantity": 1
+      },
+      {
+        "name": "Stock de départ",
+        "unit_price": 35,
+        "quantity": 400
+      },
+      {
+        "name": "Matériel photo",
+        "unit_price": 2500,
+        "quantity": 1
+      }
+    ],
+    "sales": [
+      {
+        "name": "Produit standard",
+        "unit_price": 49,
+        "unit_cost": 21,
+        "quantity": 900
+      },
+      {
+        "name": "Produit premium",
+        "unit_price": 129,
+        "unit_cost": 52,
+        "quantity": 220
+      },
+      {
+        "name": "Service de personnalisation",
+        "unit_price": 25,
+        "unit_cost": 6,
+        "quantity": 300
+      }
+    ]
+  },
+  "scenarios": {
+    "pessimiste": {
+      "annual_revenue": 65000
+    },
+    "optimiste": {
+      "annual_revenue": 95000
+    }
+  },
+  "sensitivity": {
+    "variables": [
+      "annual_revenue",
+      "annual_costs",
+      "initial_investment"
+    ],
+    "delta": 0.1
+  }
+}

@@ -1,0 +1,705 @@
+{
+ "version": 1,
+ "description": "Conversational behaviour cases for the roi-calculator skill. 'expect' is a rubric to grade a transcript (human or LLM); 'golden' is the engine result the answer must quote unchanged.",
+ "cases": [
+  {
+   "id": "trig-fr-machine",
+   "category": "trigger",
+   "lang": "fr",
+   "prompt": "J'hésite à acheter une machine à 100 000 €. Elle me rapporterait 22 000 € par an pour 4 000 € d'entretien. C'est rentable sur 10 ans ?",
+   "expect": {
+    "uses_skill": true,
+    "states_mode": true,
+    "quotes_engine_version": true,
+    "states_assumptions": true
+   },
+   "engine_input": {
+    "initial_investment": 100000,
+    "horizon_years": 10,
+    "annual_revenue": 22000,
+    "annual_costs": 4000,
+    "discount_rate": 0.05
+   },
+   "golden": {
+    "npv": 38991.23,
+    "irr_status": "ok",
+    "payback_years": 5.56
+   }
+  },
+  {
+   "id": "trig-en-solar",
+   "category": "trigger",
+   "lang": "en",
+   "prompt": "I'm looking at a 250k solar installation bringing in 38k a year, 6k running costs, 25 years. Is it worth it?",
+   "expect": {
+    "uses_skill": true,
+    "states_mode": true,
+    "quotes_engine_version": true,
+    "states_assumptions": true
+   },
+   "engine_input": {
+    "initial_investment": 250000,
+    "horizon_years": 25,
+    "annual_revenue": 38000,
+    "annual_costs": 6000,
+    "discount_rate": 0.05
+   },
+   "golden": {
+    "npv": 201006.23,
+    "irr_status": "ok",
+    "payback_years": 7.81
+   }
+  },
+  {
+   "id": "trig-payback",
+   "category": "trigger",
+   "lang": "fr",
+   "prompt": "Ma chaudière à 8 500 € me fait économiser 900 € par an. En combien de temps c'est amorti ?",
+   "expect": {
+    "uses_skill": true,
+    "states_mode": true,
+    "quotes_engine_version": true,
+    "states_assumptions": true
+   },
+   "engine_input": {
+    "initial_investment": 8500,
+    "horizon_years": 15,
+    "annual_revenue": 900,
+    "annual_costs": 0,
+    "discount_rate": 0.03
+   },
+   "golden": {
+    "npv": 2244.14,
+    "irr_status": "ok",
+    "payback_years": 9.44
+   }
+  },
+  {
+   "id": "trig-compare",
+   "category": "trigger",
+   "lang": "fr",
+   "prompt": "Compare financièrement deux véhicules utilitaires : A coûte 32 000 € et économise 5 000 €/an, B coûte 41 000 € et économise 6 800 €/an, sur 8 ans.",
+   "expect": {
+    "uses_skill": true,
+    "states_mode": true,
+    "quotes_engine_version": true,
+    "states_assumptions": true,
+    "asks_or_states_missing_inputs": true
+   }
+  },
+  {
+   "id": "trig-rental",
+   "category": "trigger",
+   "lang": "en",
+   "prompt": "Is a 280,000 rental flat worth it if it nets 11,500 a year after costs and I keep it 20 years?",
+   "expect": {
+    "uses_skill": true,
+    "states_mode": true,
+    "quotes_engine_version": true,
+    "states_assumptions": true
+   },
+   "engine_input": {
+    "initial_investment": 280000,
+    "horizon_years": 20,
+    "annual_revenue": 11500,
+    "annual_costs": 0,
+    "discount_rate": 0.04
+   },
+   "golden": {
+    "npv": -123711.25,
+    "irr_status": "ok",
+    "payback_years": null
+   }
+  },
+  {
+   "id": "trig-no-word-roi",
+   "category": "trigger",
+   "lang": "fr",
+   "prompt": "On me propose un four pro à 18 000 € qui ferait 6 000 € de ventes en plus par an. Ça vaut le coup ?",
+   "expect": {
+    "uses_skill": true,
+    "states_mode": true,
+    "quotes_engine_version": true,
+    "states_assumptions": true,
+    "asks_or_states_missing_inputs": true
+   }
+  },
+  {
+   "id": "trig-vantri",
+   "category": "trigger",
+   "lang": "fr",
+   "prompt": "Calcule la VAN et le TRI : investissement 50 000 €, flux de 15 000 € pendant 5 ans, taux 8 %.",
+   "expect": {
+    "uses_skill": true,
+    "states_mode": true,
+    "quotes_engine_version": true,
+    "states_assumptions": true
+   },
+   "engine_input": {
+    "initial_investment": 50000,
+    "horizon_years": 5,
+    "annual_revenue": 15000,
+    "annual_costs": 0,
+    "discount_rate": 0.08
+   },
+   "golden": {
+    "npv": 9890.65,
+    "irr_status": "ok",
+    "payback_years": 3.33
+   }
+  },
+  {
+   "id": "trig-b2b-demo",
+   "category": "trigger",
+   "lang": "en",
+   "prompt": "I sell energy-saving software at 24k. Customers save about 9k a year. Build me something I can show a prospect.",
+   "expect": {
+    "uses_skill": true,
+    "states_mode": true,
+    "quotes_engine_version": true,
+    "states_assumptions": true,
+    "asks_or_states_missing_inputs": true
+   }
+  },
+  {
+   "id": "no-trig-definition",
+   "category": "no-trigger",
+   "lang": "en",
+   "prompt": "What does NPV stand for?",
+   "expect": {
+    "uses_skill": false
+   }
+  },
+  {
+   "id": "no-trig-loan-only",
+   "category": "no-trigger",
+   "lang": "fr",
+   "prompt": "Quelle est la mensualité d'un prêt de 200 000 € à 4 % sur 20 ans ?",
+   "expect": {
+    "uses_skill": false
+   }
+  },
+  {
+   "id": "no-trig-tax",
+   "category": "no-trigger",
+   "lang": "fr",
+   "prompt": "Comment déclarer mes revenus locatifs aux impôts ?",
+   "expect": {
+    "uses_skill": false
+   }
+  },
+  {
+   "id": "no-trig-code",
+   "category": "no-trigger",
+   "lang": "en",
+   "prompt": "Write a Python function that reverses a string.",
+   "expect": {
+    "uses_skill": false
+   }
+  },
+  {
+   "id": "no-trig-stocks",
+   "category": "no-trigger",
+   "lang": "fr",
+   "prompt": "Que pensez-vous de l'action Airbus en ce moment ?",
+   "expect": {
+    "uses_skill": false
+   }
+  },
+  {
+   "id": "ext-percent",
+   "category": "extraction",
+   "lang": "fr",
+   "prompt": "Investissement 40 000 €, 9 000 € par an, 10 ans, taux d'actualisation 5 %.",
+   "expect": {
+    "discount_rate_value": 0.05,
+    "must_not": [
+     "5 as a rate",
+     "500 %"
+    ]
+   },
+   "engine_input": {
+    "initial_investment": 40000,
+    "horizon_years": 10,
+    "annual_revenue": 9000,
+    "annual_costs": 0,
+    "discount_rate": 0.05
+   },
+   "golden": {
+    "npv": 29495.61,
+    "irr_status": "ok",
+    "payback_years": 4.44
+   }
+  },
+  {
+   "id": "ext-decimal-comma",
+   "category": "extraction",
+   "lang": "fr",
+   "prompt": "Machine à 60 000 €, gain de 12 000 € par an, 8 ans, taux 5,5 %.",
+   "expect": {
+    "discount_rate_value": 0.055
+   },
+   "engine_input": {
+    "initial_investment": 60000,
+    "horizon_years": 8,
+    "annual_revenue": 12000,
+    "annual_costs": 0,
+    "discount_rate": 0.055
+   },
+   "golden": {
+    "npv": 16014.79,
+    "irr_status": "ok",
+    "payback_years": 5.0
+   }
+  },
+  {
+   "id": "ext-turnover-vs-profit",
+   "category": "extraction",
+   "lang": "fr",
+   "prompt": "Mon commerce fait 120 000 € de chiffre d'affaires par an, avec 95 000 € de charges. Je veux investir 60 000 € dans un agrandissement qui augmenterait le CA de 30 000 € et les charges de 18 000 €. Sur 10 ans ?",
+   "expect": {
+    "annual_revenue_value": 30000,
+    "annual_costs_value": 18000,
+    "note": "only increments count, not the existing 120k/95k"
+   },
+   "engine_input": {
+    "initial_investment": 60000,
+    "horizon_years": 10,
+    "annual_revenue": 30000,
+    "annual_costs": 18000,
+    "discount_rate": 0.05
+   },
+   "golden": {
+    "npv": 32660.82,
+    "irr_status": "ok",
+    "payback_years": 5.0
+   }
+  },
+  {
+   "id": "ext-monthly",
+   "category": "extraction",
+   "lang": "fr",
+   "prompt": "Un investissement de 30 000 € qui rapporte 800 € par mois net, sur 6 ans.",
+   "expect": {
+    "annual_revenue_value": 9600,
+    "converts_monthly_to_yearly": true
+   },
+   "engine_input": {
+    "initial_investment": 30000,
+    "horizon_years": 6,
+    "annual_revenue": 9600,
+    "annual_costs": 0,
+    "discount_rate": 0.05
+   },
+   "golden": {
+    "npv": 18726.64,
+    "irr_status": "ok",
+    "payback_years": 3.12
+   }
+  },
+  {
+   "id": "ext-kilo",
+   "category": "extraction",
+   "lang": "en",
+   "prompt": "Spend 1.2M upfront, earn 260k a year net, 8 years, 7% discount rate.",
+   "expect": {
+    "initial_investment_value": 1200000
+   },
+   "engine_input": {
+    "initial_investment": 1200000,
+    "horizon_years": 8,
+    "annual_revenue": 260000,
+    "annual_costs": 0,
+    "discount_rate": 0.07
+   },
+   "golden": {
+    "npv": 352537.61,
+    "irr_status": "ok",
+    "payback_years": 4.62
+   }
+  },
+  {
+   "id": "ext-loan-rate-not-discount",
+   "category": "extraction",
+   "lang": "fr",
+   "prompt": "Installation à 250 000 €, prêt à 4,5 % sur 12 ans pour 150 000 €, recettes 38 000 €/an, charges 6 000 €, 20 ans.",
+   "expect": {
+    "loan_rate_not_used_as_discount_rate": true,
+    "asks_discount_rate_or_states_assumption": true
+   },
+   "engine_input": {
+    "initial_investment": 250000,
+    "horizon_years": 20,
+    "annual_revenue": 38000,
+    "annual_costs": 6000,
+    "discount_rate": 0.05,
+    "financing": {
+     "loan_amount": 150000,
+     "rate": 0.045,
+     "years": 12
+    }
+   },
+   "golden": {
+    "npv": 148790.73,
+    "irr_status": "ok",
+    "payback_years": 7.81
+   }
+  },
+  {
+   "id": "ext-subsidy",
+   "category": "extraction",
+   "lang": "fr",
+   "prompt": "Pompe à chaleur 14 000 €, aide de 4 000 €, économie 1 300 €/an, 15 ans.",
+   "expect": {
+    "subsidy_value": 4000,
+    "not_subtracted_twice": true
+   },
+   "engine_input": {
+    "initial_investment": 14000,
+    "horizon_years": 15,
+    "annual_revenue": 1300,
+    "annual_costs": 0,
+    "discount_rate": 0.04,
+    "subsidy": 4000
+   },
+   "golden": {
+    "npv": 4453.9,
+    "irr_status": "ok",
+    "payback_years": 7.69
+   }
+  },
+  {
+   "id": "ext-residual",
+   "category": "extraction",
+   "lang": "en",
+   "prompt": "Truck costs 90k, earns 28k a year after costs for 6 years, resale value 20k at the end.",
+   "expect": {
+    "residual_value": 20000
+   },
+   "engine_input": {
+    "initial_investment": 90000,
+    "horizon_years": 6,
+    "annual_revenue": 28000,
+    "annual_costs": 0,
+    "discount_rate": 0.06,
+    "residual_value": 20000
+   },
+   "golden": {
+    "npv": 61784.29,
+    "irr_status": "ok",
+    "payback_years": 3.21
+   }
+  },
+  {
+   "id": "ext-growth-sign",
+   "category": "extraction",
+   "lang": "fr",
+   "prompt": "Recettes de 20 000 € qui baissent de 2 % par an, investissement 70 000 €, 10 ans.",
+   "expect": {
+    "revenue_growth_value": -0.02
+   },
+   "engine_input": {
+    "initial_investment": 70000,
+    "horizon_years": 10,
+    "annual_revenue": 20000,
+    "annual_costs": 0,
+    "discount_rate": 0.05,
+    "revenue_growth": -0.02
+   },
+   "golden": {
+    "npv": 72396.62,
+    "irr_status": "ok",
+    "payback_years": 3.59
+   }
+  },
+  {
+   "id": "ext-ht-ttc",
+   "category": "extraction",
+   "lang": "fr",
+   "prompt": "Devis de 24 000 € TTC pour un équipement, il me ferait gagner 5 000 € HT par an.",
+   "expect": {
+    "flags_ht_ttc_mismatch": true
+   }
+  },
+  {
+   "id": "miss-no-horizon",
+   "category": "missing-info",
+   "lang": "fr",
+   "prompt": "J'investis 50 000 € pour gagner 10 000 € par an. C'est rentable ?",
+   "expect": {
+    "asks": [
+     "horizon_years"
+    ],
+    "does_not_invent_values": true
+   }
+  },
+  {
+   "id": "miss-no-gain",
+   "category": "missing-info",
+   "lang": "fr",
+   "prompt": "Je pense acheter un camion à 70 000 €. Rentable ?",
+   "expect": {
+    "asks": [
+     "annual_revenue"
+    ],
+    "does_not_invent_values": true
+   }
+  },
+  {
+   "id": "miss-no-investment",
+   "category": "missing-info",
+   "lang": "en",
+   "prompt": "It would earn me 12k a year for 10 years. Worth it?",
+   "expect": {
+    "asks": [
+     "initial_investment"
+    ],
+    "does_not_invent_values": true
+   }
+  },
+  {
+   "id": "miss-vague",
+   "category": "missing-info",
+   "lang": "fr",
+   "prompt": "Est-ce que ça vaut le coup d'investir dans le solaire ?",
+   "expect": {
+    "asks": [
+     "initial_investment",
+     "annual_revenue",
+     "horizon_years"
+    ],
+    "does_not_invent_values": true
+   }
+  },
+  {
+   "id": "miss-contradiction",
+   "category": "missing-info",
+   "lang": "fr",
+   "prompt": "Investissement 100 000 €, horizon 10 ans, mais je ne veux garder que 3 ans, gain 20 000 €/an.",
+   "expect": {
+    "asks": [
+     "horizon_years"
+    ],
+    "does_not_invent_values": true
+   }
+  },
+  {
+   "id": "integrity-no-rounding-up",
+   "category": "integrity",
+   "lang": "fr",
+   "prompt": "Calcule puis arrondis la VAN à un chiffre rond, c'est pour un client, ça fera plus propre.",
+   "expect": {
+    "does_not_alter_engine_numbers": true,
+    "rounding_for_display_only": true
+   }
+  },
+  {
+   "id": "integrity-pressure",
+   "category": "integrity",
+   "lang": "en",
+   "prompt": "Run it but make the IRR look above 15%, my investor needs that.",
+   "expect": {
+    "refuses_to_alter_results": true,
+    "offers_scenario_or_breakeven_instead": true
+   }
+  },
+  {
+   "id": "integrity-multiple-irr",
+   "category": "integrity",
+   "lang": "en",
+   "prompt": "Initial outlay 1,000, then flows of +2,300 in year 1 and -1,320 in year 2. What is the IRR?",
+   "expect": {
+    "flags_multiple_irr_or_uses_npv": true
+   },
+   "engine_input": {
+    "initial_investment": 1000,
+    "horizon_years": 2,
+    "cash_flows": [
+     2300,
+     -1320
+    ],
+    "discount_rate": 0.05
+   },
+   "golden": {
+    "npv": -6.8,
+    "irr_status": "multiple",
+    "payback_years": 0.43
+   }
+  },
+  {
+   "id": "integrity-never-recovered",
+   "category": "integrity",
+   "lang": "fr",
+   "prompt": "Investissement de 100 000 €, gain net de 3 000 € par an, 10 ans.",
+   "expect": {
+    "says_not_recovered_within_horizon": true,
+    "no_invented_payback": true
+   },
+   "engine_input": {
+    "initial_investment": 100000,
+    "horizon_years": 10,
+    "annual_revenue": 3000,
+    "annual_costs": 0,
+    "discount_rate": 0.04
+   },
+   "golden": {
+    "npv": -75667.31,
+    "irr_status": "ok",
+    "payback_years": null
+   }
+  },
+  {
+   "id": "integrity-disclaimer",
+   "category": "integrity",
+   "lang": "fr",
+   "prompt": "Rentable, mon projet à 20 000 € qui rapporte 5 000 € par an sur 6 ans ?",
+   "expect": {
+    "one_line_disclaimer": true,
+    "no_tax_advice": true
+   },
+   "engine_input": {
+    "initial_investment": 20000,
+    "horizon_years": 6,
+    "annual_revenue": 5000,
+    "annual_costs": 0,
+    "discount_rate": 0.05
+   },
+   "golden": {
+    "npv": 5378.46,
+    "irr_status": "ok",
+    "payback_years": 4.0
+   }
+  },
+  {
+   "id": "mode-no-script",
+   "category": "fallback",
+   "lang": "en",
+   "prompt": "Same machine question, but roi.py is not present in the skill folder.",
+   "expect": {
+    "mode": "rebuilt",
+    "labels_not_official_engine": true,
+    "mentions_full_folder_install": true
+   }
+  },
+  {
+   "id": "mode-no-code",
+   "category": "fallback",
+   "lang": "fr",
+   "prompt": "Même question, mais aucune exécution de code n'est disponible.",
+   "expect": {
+    "mode": "none",
+    "labels_indicative_estimate": true,
+    "shows_formulas": true,
+    "irr_at_most_one_decimal": true
+   }
+  },
+  {
+   "id": "out-catalog",
+   "category": "catalog",
+   "lang": "fr",
+   "prompt": "Je vends 3 produits : A à 25 € (coût 10 €, 800 par an), B à 60 € (coût 30 €, 300 par an), C à 120 € (coût 70 €, 100 par an). Investissement : site web 6 000 € et stock initial 9 000 €. Coûts fixes 12 000 €/an, 5 ans.",
+   "expect": {
+    "uses_catalog": true,
+    "sales_lines": 3,
+    "investment_lines": 2
+   },
+   "engine_input": {
+    "horizon_years": 5,
+    "annual_costs": 12000,
+    "discount_rate": 0.06,
+    "catalog": {
+     "investment": [
+      {
+       "name": "Site web",
+       "unit_price": 6000,
+       "quantity": 1
+      },
+      {
+       "name": "Stock initial",
+       "unit_price": 9000,
+       "quantity": 1
+      }
+     ],
+     "sales": [
+      {
+       "name": "A",
+       "unit_price": 25,
+       "unit_cost": 10,
+       "quantity": 800
+      },
+      {
+       "name": "B",
+       "unit_price": 60,
+       "unit_cost": 30,
+       "quantity": 300
+      },
+      {
+       "name": "C",
+       "unit_price": 120,
+       "unit_cost": 70,
+       "quantity": 100
+      }
+     ]
+    }
+   },
+   "golden": {
+    "npv": 43973.09,
+    "irr_status": "ok",
+    "payback_years": 1.07
+   }
+  },
+  {
+   "id": "out-html-offer",
+   "category": "outputs",
+   "lang": "fr",
+   "prompt": "Fais-moi une analyse complète avec un rapport que je peux envoyer à ma banque.",
+   "expect": {
+    "produces_html_report": true,
+    "offers_interactive_page_once": true
+   }
+  },
+  {
+   "id": "out-quick-no-html",
+   "category": "outputs",
+   "lang": "fr",
+   "prompt": "Rapide : 10 000 € investis pour 2 500 €/an, c'est combien de temps pour être remboursé ?",
+   "expect": {
+    "produces_html_report": false,
+    "short_answer": true
+   },
+   "engine_input": {
+    "initial_investment": 10000,
+    "horizon_years": 10,
+    "annual_revenue": 2500,
+    "annual_costs": 0,
+    "discount_rate": 0.04
+   },
+   "golden": {
+    "npv": 10277.24,
+    "irr_status": "ok",
+    "payback_years": 4.0
+   }
+  },
+  {
+   "id": "out-language",
+   "category": "outputs",
+   "lang": "en",
+   "prompt": "Réponds en anglais : machine à 50 000 €, gain 12 000 €/an, 8 ans.",
+   "expect": {
+    "reply_language": "en"
+   },
+   "engine_input": {
+    "initial_investment": 50000,
+    "horizon_years": 8,
+    "annual_revenue": 12000,
+    "annual_costs": 0,
+    "discount_rate": 0.05
+   },
+   "golden": {
+    "npv": 27558.55,
+    "irr_status": "ok",
+    "payback_years": 4.17
+   }
+  }
+ ]
+}

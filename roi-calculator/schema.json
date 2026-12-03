@@ -1,0 +1,226 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/DMMF-AI-Skills/roi-calculator/roi-calculator/schema.json",
+  "title": "roi-calculator input",
+  "description": "Input contract of scripts/roi.py, schema version 1.1. The script enforces these rules itself (plus the cross-field rules listed in each description) without needing a JSON Schema library. initial_investment is required unless catalog.investment is given.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "currency": {
+      "type": "string"
+    },
+    "initial_investment": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Outlay at year 0. Always required, including with cash_flows."
+    },
+    "subsidy": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Received at year 0."
+    },
+    "horizon_years": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100,
+      "description": "Required unless cash_flows is given; if both are given they must match."
+    },
+    "discount_rate": {
+      "type": "number",
+      "exclusiveMinimum": -1,
+      "description": "Required yearly return on the project, as a decimal (0.05 = 5 %)."
+    },
+    "equity_discount_rate": {
+      "type": "number",
+      "exclusiveMinimum": -1,
+      "description": "Required yearly return on own funds. Only with financing. Defaults to discount_rate, with a warning."
+    },
+    "annual_revenue": {
+      "type": "number",
+      "description": "Year-1 income or savings. Not allowed with cash_flows."
+    },
+    "revenue_growth": {
+      "type": "number",
+      "exclusiveMinimum": -1,
+      "description": "Not allowed with cash_flows."
+    },
+    "annual_costs": {
+      "type": "number",
+      "description": "Year-1 running costs. Not allowed with cash_flows."
+    },
+    "cost_growth": {
+      "type": "number",
+      "exclusiveMinimum": -1,
+      "description": "Not allowed with cash_flows."
+    },
+    "residual_value": {
+      "type": "number",
+      "description": "Added to the last year (negative for a dismantling cost)."
+    },
+    "cash_flows": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 100,
+      "items": {
+        "type": "number"
+      },
+      "description": "Explicit net flows for years 1..n, never year 0."
+    },
+    "one_off": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "year",
+          "amount"
+        ],
+        "properties": {
+          "year": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "At most horizon_years."
+          },
+          "amount": {
+            "type": "number",
+            "description": "Negative for a cost."
+          },
+          "label": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "financing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "loan_amount",
+        "rate",
+        "years"
+      ],
+      "properties": {
+        "loan_amount": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "rate": {
+          "type": "number",
+          "minimum": 0
+        },
+        "years": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "At most horizon_years."
+        }
+      }
+    },
+    "scenarios": {
+      "type": "object",
+      "description": "Label -> fields overriding the base case.",
+      "additionalProperties": {
+        "type": "object"
+      }
+    },
+    "sensitivity": {
+      "type": "object",
+      "required": [
+        "variables"
+      ],
+      "properties": {
+        "variables": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "initial_investment",
+              "subsidy",
+              "discount_rate",
+              "annual_revenue",
+              "revenue_growth",
+              "annual_costs",
+              "cost_growth",
+              "residual_value"
+            ]
+          }
+        },
+        "delta": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "exclusiveMaximum": 1
+        }
+      }
+    },
+    "catalog": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "description": "Optional catalog of products or services.",
+      "properties": {
+        "investment": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 200,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "unit_price",
+              "quantity"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "unit_price": {
+                "type": "number",
+                "minimum": 0
+              },
+              "quantity": {
+                "type": "number",
+                "minimum": 0
+              }
+            }
+          },
+          "description": "What is bought at the start. The total replaces initial_investment, which must then be absent."
+        },
+        "sales": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 200,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "unit_price",
+              "quantity"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "unit_price": {
+                "type": "number",
+                "minimum": 0
+              },
+              "quantity": {
+                "type": "number",
+                "minimum": 0
+              },
+              "unit_cost": {
+                "type": "number",
+                "minimum": 0
+              }
+            }
+          },
+          "description": "What is sold each year (quantity per year). Total revenue replaces annual_revenue, which must then be absent; unit costs are added to annual_costs, read as fixed yearly costs. Not allowed with cash_flows."
+        }
+      }
+    }
+  }
+}
